@@ -13,7 +13,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="IQ Dominó" />
   <meta property="og:title" content="Política de Privacidad | IQ Dominó" />
-  <meta property="og:description" content="Qué datos recoge IQ Dominó, por qué, y cómo se manejan. Actualizado 2026-07-08." />
+  <meta property="og:description" content="Qué datos recoge IQ Dominó, por qué, y cómo se manejan. Actualizado 2026-11-11." />
   <meta property="og:url" content="https://www.iqdominoes.com/es/privacy/" />
   <meta property="og:locale" content="es_ES" />
   <meta property="og:locale:alternate" content="en_US" />
@@ -32,7 +32,7 @@
 <body>
   <div class="wrap">
     <h1>Política de Privacidad</h1>
-    <p class="muted">Última actualización: 2026-07-08</p>
+    <p class="muted">Última actualización: 2026-11-11</p>
 
     <div class="card">
       <p>Global Data and Consulting Solutions, LLC ("GDACS", "nosotros") publica la aplicación móvil IQ Dominó ("la Aplicación"). Esta política explica qué datos recoge la Aplicación, por qué, y cómo se manejan.</p>
@@ -42,7 +42,8 @@
       <h2>Datos que recogemos</h2>
       <p><strong>Nombre de pantalla.</strong> Tú eliges un nombre de pantalla para aparecer en la mesa ante los demás jugadores. Se guarda localmente en tu dispositivo y en nuestro servidor multijugador solamente mientras estás en una partida activa. No se vincula a ninguna identidad personal.</p>
       <p><strong>Identificadores de dispositivo.</strong> Cuando juegas en línea, nuestro servidor te asigna un identificador de sesión temporal (Socket.io socket ID) para coordinar la partida entre jugadores. Este identificador es efímero y se descarta cuando te desconectas.</p>
-      <p><strong>Eventos de uso de la Aplicación.</strong> Usamos PostHog (<a href="https://posthog.com">posthog.com</a>) para recoger analíticas anónimas sobre qué pantallas visitas y qué modos de juego eliges. Estos eventos no se vinculan a tu identidad real. Puedes desactivarlos dentro de la Aplicación en Ajustes &rarr; interruptor de Analíticas e Informes de Errores.</p>
+      <p><strong>Eventos de uso de la Aplicación.</strong> Usamos PostHog (<a href="https://posthog.com">posthog.com</a>) para recoger analíticas sobre qué pantallas visitas y qué modos de juego eliges. Estos eventos no se vinculan a tu identidad real. Puedes desactivarlos dentro de la Aplicación en Ajustes &rarr; Análisis y reportes de fallos.</p>
+      <p><strong>Ubicación aproximada a partir de tu dirección IP.</strong> La Aplicación no usa GPS ni pide permiso de ubicación. Cuando la Aplicación envía los eventos de analítica descritos arriba, nuestro proveedor de analítica recibe la dirección IP de tu dispositivo, puede guardarla junto con esos eventos y la usa para estimar una ubicación aproximada: país, estado o región, ciudad y código postal. Usamos esta ubicación aproximada para saber dónde están nuestros jugadores y para preparar las estadísticas de audiencia descritas más abajo en "Patrocinadores". Si desactivas Ajustes &rarr; Análisis y reportes de fallos, la Aplicación deja de enviar estos eventos. AppsFlyer, nuestro proveedor de atribución de instalaciones, también recibe la dirección IP de tu dispositivo cuando la Aplicación se comunica con él. Ese ajuste no lo impide (consulta "Publicidad y atribución").</p>
       <p><strong>Historial contra cada rival (solo en el dispositivo).</strong> Para mostrarte tu récord de victorias y derrotas contra cada rival, la Aplicación guarda hasta los 50 resultados más recientes &mdash; incluyendo el nombre de pantalla de cada rival &mdash; solamente en tu dispositivo. Estos datos nunca salen de tu dispositivo y se eliminan si desinstalas la Aplicación.</p>
       <p><strong>Confirmación de edad (solo en el dispositivo).</strong> Antes de permitir el juego en línea, la Aplicación te pide confirmar que tienes 13 años o más. Tu respuesta (solo si es afirmativa) se guarda localmente en tu dispositivo para no preguntarte de nuevo. Esta marca de confirmación nunca sale de tu dispositivo.</p>
       <p><strong>Diagnósticos de fallos.</strong> Usamos Sentry (<a href="https://sentry.io">sentry.io</a>) para capturar información sobre fallos &mdash; trazas de pila, versión de la Aplicación, modelo del dispositivo y versión del sistema operativo. Esto nos ayuda a corregir errores. Los datos de fallos no incluyen tu nombre de pantalla ni el contenido de la partida. Hemos configurado Sentry para que <strong>no</strong> adjunte direcciones IP a los informes de fallos (<code>sendDefaultPii: false</code>).</p>
@@ -73,10 +74,15 @@
     </div>
 
     <div class="card">
+      <h2>Patrocinadores</h2>
+      <p>La Aplicación puede mostrar contenido de patrocinadores. Cuando Ajustes &rarr; Análisis y reportes de fallos está activado, la Aplicación informa a nuestro servidor y a nuestro proveedor de analítica cuándo se muestra el contenido de un patrocinador, cuánto tiempo permanece en pantalla y si lo tocas. Estos registros están vinculados al identificador de instalación aleatorio descrito arriba. Con ese ajuste activado o no, nuestro servidor cuenta cuántos jugadores estuvieron en partidas donde podía mostrarse contenido de patrocinadores. Si tocas el contenido de un patrocinador, tu navegador abre el sitio web del patrocinador. Ese sitio recibe lo que cualquier sitio web recibe de un visitante, como tu dirección IP, y allí se aplica la política de privacidad del propio patrocinador.</p>
+      <p>Podemos compartir con patrocinadores y socios estadísticas sobre nuestra audiencia en conjunto, y publicar algunos de estos totales en nuestro sitio web. Por ejemplo: cuántas veces se mostró, se vio o se tocó el contenido de un patrocinador, cuánto tiempo estuvo en pantalla, cuántas instalaciones lo vieron y cuántas instalaciones activas de la Aplicación hay en cada país o estado de EE.UU. Estas estadísticas no contienen nombres de jugadores, identificadores de cuenta, identificadores de dispositivo ni ubicación precisa.</p>
+    </div>
+
+    <div class="card">
       <h2>Lo que NO recogemos</h2>
       <ul>
         <li>Tu nombre real, número de teléfono o contactos (si inicias sesión, guardamos solo un <em>hash</em> unidireccional de tu correo, nunca el correo en sí &mdash; consulta "Inicio de sesión opcional y amigos")</li>
-        <li>Datos de ubicación de ningún tipo</li>
         <li>Fotos, videos, audio, contactos, archivos o documentos</li>
         <li>Información financiera o datos de pago</li>
         <li>Historial de navegación web fuera de la Aplicación</li>
@@ -104,7 +110,7 @@
       <ul>
         <li><strong>Intereses legítimos (Art. 6(1)(f)):</strong> analíticas de producto anónimas (PostHog), diagnósticos de fallos con los datos personales eliminados (Sentry), gestión de abuso/moderación (reportes de jugadores) y atribución publicitaria / medición del rendimiento de anuncios &mdash; que en Android incluye el Identificador de Publicidad de Android, y en iOS usa SKAdNetwork de Apple / señales agregadas &mdash; para operar, asegurar, depurar, mejorar y promocionar la Aplicación.</li>
         <li><strong>Ejecución de un servicio que solicitas (Art. 6(1)(b)):</strong> emparejamiento y coordinación del juego en línea, notificaciones push que tú actives, recordatorios de racha diaria, códigos de mesa familiar y &mdash; si decides iniciar sesión &mdash; el inicio de sesión de tu cuenta y la función de amigos.</li>
-        <li><strong>Consentimiento (Art. 6(1)(a)):</strong> cuando corresponda, p. ej. al activar las notificaciones push. Puedes retirar tu consentimiento en cualquier momento mediante Ajustes &rarr; interruptor de Analíticas e Informes de Errores dentro de la Aplicación, o desde los ajustes de notificaciones de tu dispositivo.</li>
+        <li><strong>Consentimiento (Art. 6(1)(a)):</strong> cuando corresponda, p. ej. al activar las notificaciones push. Puedes retirar tu consentimiento en cualquier momento mediante Ajustes &rarr; Análisis y reportes de fallos dentro de la Aplicación, o desde los ajustes de notificaciones de tu dispositivo.</li>
       </ul>
       <p>En Android, el identificador publicitario se recoge y se comparte con nuestros socios de atribución para medir nuestra propia publicidad. En iOS, no se recoge ningún IDFA y no se muestra ningún aviso de Transparencia de Seguimiento de Aplicaciones. Puedes restablecer o limitar el identificador publicitario en los ajustes de anuncios de tu dispositivo en cualquier momento.</p>
     </div>
