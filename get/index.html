@@ -174,11 +174,11 @@
         <!-- ===== PRIMARY CTA (platform-matched; JS rewrites this region) ===== -->
         <!-- Default (no JS / unknown device): show BOTH official badges so nobody is dead-ended. -->
         <div id="ctaPrimary" class="badges" aria-label="Download IQ Dominoes">
-          <a class="badge-link" id="appleLink" href="https://apps.apple.com/app/id6759262289"
+          <a class="badge-link" id="appleLink" href="https://apps.apple.com/app/apple-store/id6759262289?pt=PT_TOKEN&amp;ct=site-get&amp;mt=8"
              aria-label="Download IQ Dominoes on the App Store / Descargar IQ Dominó en la App Store">
             <img class="badge-apple" id="appleImg" src="/assets/apple-en.svg" alt="Download on the App Store" width="180" height="54" />
           </a>
-          <a class="badge-link" id="googleLink" href="https://play.google.com/store/apps/details?id=com.iqdominoes.app"
+          <a class="badge-link" id="googleLink" href="https://play.google.com/store/apps/details?id=com.iqdominoes.app&amp;referrer=utm_source%3Dsite%26utm_medium%3Dweb%26utm_campaign%3Dsite-get"
              aria-label="Get IQ Dominoes on Google Play / Disponible en Google Play">
             <img class="badge-google" id="googleImg" src="/assets/google-en.png" alt="Get it on Google Play" width="207" height="80" />
           </a>
@@ -208,11 +208,11 @@
           <summary lang="es" data-l="es">¿En otro dispositivo? Ver todas las opciones de descarga</summary>
           <summary lang="en" data-l="en">On another device? Show all download options</summary>
           <div class="badges" id="ctaAll" aria-label="All download options">
-            <a class="badge-link" href="https://apps.apple.com/app/id6759262289"
+            <a class="badge-link" href="https://apps.apple.com/app/apple-store/id6759262289?pt=PT_TOKEN&amp;ct=site-get&amp;mt=8"
                aria-label="Download IQ Dominoes on the App Store">
               <img class="badge-apple" id="appleImgAll" src="/assets/apple-en.svg" alt="Download on the App Store" width="180" height="54" />
             </a>
-            <a class="badge-link" href="https://play.google.com/store/apps/details?id=com.iqdominoes.app"
+            <a class="badge-link" href="https://play.google.com/store/apps/details?id=com.iqdominoes.app&amp;referrer=utm_source%3Dsite%26utm_medium%3Dweb%26utm_campaign%3Dsite-get"
                aria-label="Get IQ Dominoes on Google Play">
               <img class="badge-google" id="googleImgAll" src="/assets/google-en.png" alt="Get it on Google Play" width="207" height="80" />
             </a>
@@ -256,11 +256,11 @@
         <p class="muted" lang="en" data-l="en">Your friend's already at the table. Download and sit down.</p>
         <!-- JS mirrors the platform-matched badge(s) here too -->
         <div id="ctaPrimary2" class="badges" style="justify-content:center" aria-label="Download IQ Dominoes">
-          <a class="badge-link" href="https://apps.apple.com/app/id6759262289"
+          <a class="badge-link" href="https://apps.apple.com/app/apple-store/id6759262289?pt=PT_TOKEN&amp;ct=site-get&amp;mt=8"
              aria-label="Download IQ Dominoes on the App Store">
             <img class="badge-apple" id="appleImg2" src="/assets/apple-en.svg" alt="Download on the App Store" width="180" height="54" />
           </a>
-          <a class="badge-link" href="https://play.google.com/store/apps/details?id=com.iqdominoes.app"
+          <a class="badge-link" href="https://play.google.com/store/apps/details?id=com.iqdominoes.app&amp;referrer=utm_source%3Dsite%26utm_medium%3Dweb%26utm_campaign%3Dsite-get"
              aria-label="Get IQ Dominoes on Google Play">
             <img class="badge-google" id="googleImg2" src="/assets/google-en.png" alt="Get it on Google Play" width="207" height="80" />
           </a>
@@ -290,11 +290,16 @@
   (function () {
     'use strict';
 
-    var IOS_URL = 'https://apps.apple.com/app/id6759262289';
-    var ANDROID_URL = 'https://play.google.com/store/apps/details?id=com.iqdominoes.app';
+    // Campaign tags: a page opened with deep_link_value is an invite landing.
+    var isJoin = !!new URLSearchParams(location.search).get('deep_link_value');
+    var CAMPAIGN = isJoin ? 'join-landing' : 'site-get';
+    var PLAY_SOURCE = isJoin ? 'join' : 'site';
+    var IOS_URL = 'https://apps.apple.com/app/apple-store/id6759262289?pt=PT_TOKEN&ct=' + CAMPAIGN + '&mt=8';
+    var PLAY_TAIL = '%26utm_medium%3Dweb%26utm_campaign%3D' + CAMPAIGN;
+    var ANDROID_URL = 'https://play.google.com/store/apps/details?id=com.iqdominoes.app&referrer=utm_source%3D' + PLAY_SOURCE + PLAY_TAIL;
     // Localized store paths (Apple supports /es/, Google takes &hl=es)
-    var IOS_URL_ES = 'https://apps.apple.com/es/app/id6759262289';
-    var ANDROID_URL_ES = 'https://play.google.com/store/apps/details?id=com.iqdominoes.app&hl=es';
+    var IOS_URL_ES = 'https://apps.apple.com/es/app/apple-store/id6759262289?pt=PT_TOKEN&ct=' + CAMPAIGN + '&mt=8';
+    var ANDROID_URL_ES = 'https://play.google.com/store/apps/details?id=com.iqdominoes.app&hl=es&referrer=utm_source%3D' + PLAY_SOURCE + PLAY_TAIL;
 
     var docEl = document.documentElement;
 
