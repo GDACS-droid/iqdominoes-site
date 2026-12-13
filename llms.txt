@@ -1,0 +1,8 @@
+# IQ Dominoes
+
+> IQ Dominoes uses the 55-tile Cuban double-nine set. Players can practice solo against the computer or play with partners.
+
+- [IQ Dominoes](https://www.iqdominoes.com/)
+- [How to play Cuban double-nine dominoes](https://www.iqdominoes.com/how-to-play/)
+- [Free domino pip counter](https://www.iqdominoes.com/pip-counter/)
+- [Download IQ Dominoes](https://www.iqdominoes.com/download/)

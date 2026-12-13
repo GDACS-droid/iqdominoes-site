@@ -18,9 +18,13 @@
   </url>
   <url>
     <loc>https://www.iqdominoes.com/how-to-play/</loc>
-    <lastmod>2026-05-18</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.iqdominoes.com/pip-counter/</loc>
+    <lastmod>2026-12-13</lastmod>
   </url>
   <url>
     <loc>https://www.iqdominoes.com/download/</loc>
