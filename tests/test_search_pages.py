@@ -110,6 +110,19 @@ class SearchPages(unittest.TestCase):
         page.get_by_role("button", name="Tile 0 and 0", exact=True).press("Enter")
         self.assertEqual(page.locator("output").inner_text(), "0 pips · 1 tile")
 
+    def test_large_text_counter(self):
+        for route in (COUNTER, "/pip-counter/"):
+            with self.subTest(route=route):
+                page = self.page(width=320)
+                page.goto(ORIGIN + route)
+                page.add_style_tag(content="html { font-size: 200% !important }")
+                self.assertTrue(page.evaluate("document.documentElement.scrollWidth <= innerWidth"))
+                self.assertTrue(page.locator(".grid button").evaluate_all(
+                    "buttons => buttons.every(b => b.offsetWidth >= 44 && b.offsetHeight >= 44 && b.scrollWidth <= b.clientWidth)"))
+                page.locator("#ends button").last.tap()
+                page.locator("#tiles button").last.tap()
+                self.assertTrue(page.locator("output").inner_text().startswith("18 "))
+
     def test_manual_counter(self):
         page = self.page(width=320, js=False)
         page.goto(ORIGIN + COUNTER)
