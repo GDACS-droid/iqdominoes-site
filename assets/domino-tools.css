@@ -12,12 +12,11 @@ body > main, .wrap {
 }
 a { color: #ecd08a; text-underline-offset: .22em }
 a:hover { color: #fff3ce }
-body > main > nav, header > a { font-size: .94rem }
-body > main > nav, footer nav { display: flex; flex-wrap: wrap; align-items: center; gap: .2rem 1rem }
-body > main > nav a, header > a { display: inline-flex; align-items: center; min-height: 44px }
-body > main > nav a:first-child { font: bold 1.2rem Georgia, serif; text-decoration: none; color: #f7f2df }
+:is(body > main, header) > nav { font-size: .94rem }
+:is(body > main, header) > nav, footer nav { display: flex; flex-wrap: wrap; align-items: center; gap: .2rem 1rem }
+:is(body > main, header) > nav a { display: inline-flex; align-items: center; min-height: 44px }
+:is(body > main, header) > nav a:first-child { font: bold 1.2rem Georgia, serif; text-decoration: none; color: #f7f2df }
 a[hreflang] { margin-inline-start: auto }
-header > a { display: flex; width: fit-content }
 h1, h2, output, .scores dd { font-family: Georgia, "Times New Roman", serif; font-weight: 500 }
 h1 {
   margin: .6rem 0 .7rem; padding-top: 1.3rem; border-top: 1px solid #9b8750;

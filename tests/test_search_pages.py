@@ -155,6 +155,15 @@ class SearchPages(unittest.TestCase):
                 page.locator("#tiles button").last.tap()
                 self.assertTrue(page.locator("output").inner_text().startswith("18 "))
 
+    def test_reach_english_counter_before_scrolling(self):
+        page = self.page(width=320)
+        page.goto(ORIGIN + "/how-to-play/")
+        nav = page.get_by_role("navigation", name="Navigation", exact=True)
+        self.assertTrue(nav.get_by_role("link", name="IQ Dominoes").is_visible())
+        nav.get_by_role("link", name="Count pips").tap()
+        page.wait_for_url(ORIGIN + "/pip-counter/")
+        self.assertTrue(page.locator("output").is_visible())
+
     def test_manual_counter(self):
         page = self.page(width=320, js=False)
         page.goto(ORIGIN + COUNTER)
