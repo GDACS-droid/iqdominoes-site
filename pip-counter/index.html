@@ -19,11 +19,13 @@
     <p>Add the dots on both halves of every tile left in the hand. A blank counts as zero. A double-nine counts as 18.</p>
 
     <section id="counter" class="card" aria-label="Count your tiles" hidden>
-      <output id="total" aria-live="polite" aria-atomic="true">0 pips · 0 tiles</output>
-      <p id="hand" class="hand">No tiles selected.</p>
+      <div class="tally">
+        <output id="total" aria-live="polite" aria-atomic="true">0 pips · 0 tiles</output>
+        <p id="hand" class="hand">No tiles selected.</p>
+        <button type="button" id="clear" disabled>Clear hand</button>
+      </div>
       <fieldset><legend>Choose a number on either end</legend><div id="ends" class="grid"></div></fieldset>
       <fieldset><legend>Tap a tile to add or remove it</legend><div id="tiles" class="grid"></div></fieldset>
-      <button type="button" id="clear" disabled>Clear hand</button>
     </section>
     <noscript><p>Enable JavaScript to select tiles, or use the example below to count by hand.</p></noscript>
 

@@ -19,11 +19,13 @@
     <p>Marca las fichas que te quedan. El contador suma los puntos de las dos mitades. Una mitad en blanco vale cero y el doble nueve vale 18.</p>
 
     <section id="counter" class="card" aria-label="Cuenta tus fichas" hidden>
-      <output id="total" aria-live="polite" aria-atomic="true">0 puntos · 0 fichas</output>
-      <p id="hand" class="hand">Ninguna ficha seleccionada.</p>
+      <div class="tally">
+        <output id="total" aria-live="polite" aria-atomic="true">0 puntos · 0 fichas</output>
+        <p id="hand" class="hand">Ninguna ficha seleccionada.</p>
+        <button type="button" id="clear" disabled>Borrar la mano</button>
+      </div>
       <fieldset><legend>Elige un número de la ficha</legend><div id="ends" class="grid"></div></fieldset>
       <fieldset><legend>Marca o desmarca una ficha</legend><div id="tiles" class="grid"></div></fieldset>
-      <button type="button" id="clear" disabled>Borrar la mano</button>
     </section>
     <noscript><p>Activa JavaScript para seleccionar fichas o sigue el ejemplo para contarlas a mano.</p></noscript>
 

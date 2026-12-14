@@ -110,6 +110,38 @@ class SearchPages(unittest.TestCase):
         page.get_by_role("button", name="Tile 0 and 0", exact=True).press("Enter")
         self.assertEqual(page.locator("output").inner_text(), "0 pips · 1 tile")
 
+    def test_domino_choices(self):
+        page = self.page()
+        page.goto(ORIGIN + "/pip-counter/")
+        patterns = ["", "5", "19", "159", "1379", "13579", "134679", "1345679",
+                    "12346789", "123456789"]
+        read_faces = """buttons => buttons.map(button =>
+            [...button.querySelector('[aria-hidden=true]').children].map(face =>
+                [...face.children].map(pip => {
+                    const style = getComputedStyle(pip)
+                    return 3 * (Number(style.gridRowStart) - 1) + Number(style.gridColumnStart)
+                }).join('')))"""
+        ends = page.locator("#ends button")
+        tiles = page.locator("#tiles button")
+        self.assertEqual(ends.evaluate_all(read_faces), [[p, p] for p in patterns])
+        for n in range(10):
+            ends.nth(n).press("Enter")
+            self.assertEqual(page.locator('#ends [aria-pressed=true]').inner_text(), str(n))
+            self.assertEqual(tiles.evaluate_all(read_faces),
+                             [[patterns[min(n, m)], patterns[max(n, m)]] for m in range(10)])
+            double = page.get_by_role("button", name=f"Tile {n} and {n}", exact=True)
+            double.press("Space")
+            self.assertEqual(double.get_attribute("aria-pressed"), "true")
+        self.assertEqual(page.locator("output").inner_text(), "90 pips · 10 tiles")
+
+    def test_guide_individual_counts(self):
+        page = self.page(width=320)
+        for route in (GUIDE, "/how-to-play/"):
+            page.goto(ORIGIN + route)
+            self.assertEqual(page.locator(".scores dd").all_text_contents(), ["18", "2", "4", "5"])
+            page.add_style_tag(content="html { font-size: 200% !important }")
+            self.assertTrue(page.evaluate("document.documentElement.scrollWidth <= innerWidth"))
+
     def test_large_text_counter(self):
         for route in (COUNTER, "/pip-counter/"):
             with self.subTest(route=route):
