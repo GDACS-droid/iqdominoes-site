@@ -6,37 +6,15 @@
   <title>Cuban Double-Nine Domino Pip Counter | IQ Dominoes</title>
   <meta name="description" content="Count the pips left in a Cuban double-nine domino hand. Select tiles to total both halves, check a blocked hand, or find the base score when someone goes out.">
   <link rel="canonical" href="https://www.iqdominoes.com/pip-counter/">
+  <link rel="alternate" hreflang="en" href="https://www.iqdominoes.com/pip-counter/">
+  <link rel="alternate" hreflang="es" href="https://www.iqdominoes.com/es/pip-counter/">
+  <link rel="alternate" hreflang="x-default" href="https://www.iqdominoes.com/pip-counter/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <style>
-    * { box-sizing: border-box }
-    body { margin: 0; background: #0f3d1a; color: #fff; font: 1rem/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif }
-    main { max-width: 46rem; margin: auto; padding: 2rem 1rem 3rem }
-    a { color: #e8c751; text-underline-offset: .16em }
-    nav { display: flex; flex-wrap: wrap; gap: 1.25rem }
-    h1 { margin: 1.2rem 0 .5rem; font-size: clamp(2rem,6vw,2.8rem); line-height: 1.1 }
-    h2 { margin: 1.3rem 0 .4rem; font-size: 1.4rem }
-    p { margin: .4rem 0 .85rem }
-    .card { margin: 1rem 0; padding: 1rem; border: 1px solid #52735a; border-radius: 14px; background: rgba(255,255,255,.06) }
-    output { display: block; font-size: 1.5rem; font-weight: 700; font-variant-numeric: tabular-nums }
-    .hand { color: #e3eae4; overflow-wrap: anywhere }
-    button { font: inherit; font-weight: 650; cursor: pointer; border-radius: 8px; min-height: 44px }
-    :focus-visible { outline: 3px solid #ffda62; outline-offset: 2px }
-    fieldset { min-width: 0; margin: .9rem 0 0; padding: 0; border: 0 }
-    legend { padding: 0 0 .35rem; font-weight: 650 }
-    .grid { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: .4rem }
-    .grid button { padding: 0; border: 1px solid #8ca691; background: #194c27; color: white }
-    #tiles button { background: #fbf6e8; color: #232b24; border-color: #fbf6e8 }
-    .grid button[aria-pressed="true"], #tiles button[aria-pressed="true"] { background: #d4af37; border-color: #d4af37; color: #191e1a; box-shadow: inset 0 -4px #615014 }
-    #clear { padding: 0 .8rem; margin-top: .85rem; background: transparent; border: 1px solid #8ca691; color: white }
-    #clear:disabled { opacity: .55; cursor: default }
-    .stores { display: flex; flex-wrap: wrap; gap: .6rem }
-    .stores a { background: #d4af37; color: #1a1a1a; border-radius: 10px; padding: .65rem 1rem; text-decoration: none; font-weight: 700 }
-    @media (min-width: 38rem) { #ends { grid-template-columns: repeat(10,minmax(0,1fr)) } }
-  </style>
+  <link rel="stylesheet" href="/assets/domino-tools.css">
 </head>
 <body>
   <main>
-    <nav aria-label="Site"><a href="/">IQ Dominoes</a><a href="/how-to-play/">How to play</a></nav>
+    <nav aria-label="Site"><a href="/">IQ Dominoes</a><a href="/how-to-play/">How to play</a><a href="/es/pip-counter/" hreflang="es" lang="es">Español</a></nav>
     <h1>Cuban double-nine domino pip counter</h1>
     <p>Add the dots on both halves of every tile left in the hand. A blank counts as zero. A double-nine counts as 18.</p>
 
@@ -53,66 +31,15 @@
     <p>With a 0–5, a 3–4 and a 7–7 left, count 5 + 7 + 14 for <strong>26 pips</strong>.</p>
     <h2>Who gets those points?</h2>
     <p><strong>When someone goes out,</strong> count the losing side’s remaining pips for the winner’s base score. If the open ends show different numbers and the final tile matches both numbers, that’s a <em>capicúa</em>. Double the hand score, so 26 becomes 52.</p>
-    <p><strong>When the hand is blocked,</strong> count each hand separately. The player with the fewest pips wins for their side. Add up only the losing players’ pips for the score. If opponents tie for the lowest count, nobody scores. <a href="/how-to-play/#scoring">Read the IQ Dominoes scoring rules</a>.</p>
-
-    <p>Say you have 2 pips and your partner has 18. Your opponents have 4 and 5. Your 2 wins the hand for your team, and you score 4 + 5 = <strong>9 points</strong>.</p>
+    <p><strong>When the hand is blocked,</strong> count each hand separately. The player with the fewest pips wins for their side. Add up only the losing players’ pips for the score. If opponents tie for the lowest count, nobody scores. <a href="/how-to-play/#ending">See a worked example of a blocked hand</a>.</p>
 
     <h2>Play a hand of IQ Dominoes</h2>
-    <p>Practice Cuban double-nine against the computer.</p>
+    <p>Play online in the app or practice against the computer.</p>
     <div class="stores">
-      <a href="https://apps.apple.com/app/apple-store/id6759262289?pt=128507865&amp;ct=site-howto&amp;mt=8">Download on the App Store</a>
-      <a href="https://play.google.com/store/apps/details?id=com.iqdominoes.app&amp;referrer=utm_source%3Dsite%26utm_medium%3Dweb%26utm_campaign%3Dsite-howto">Get it on Google Play</a>
+      <a href="https://apps.apple.com/app/apple-store/id6759262289?pt=128507865&amp;ct=site-counter&amp;mt=8">Download on the App Store</a>
+      <a href="https://play.google.com/store/apps/details?id=com.iqdominoes.app&amp;referrer=utm_source%3Dsite%26utm_medium%3Dweb%26utm_campaign%3Dsite-counter">Get it on Google Play</a>
     </div>
   </main>
-  <script>
-    const ends = document.getElementById('ends');
-    const tiles = document.getElementById('tiles');
-    const clear = document.getElementById('clear');
-    const hand = new Map();
-    let end = 0;
-
-    function tileName(other) {
-      return Math.min(end, other) + '–' + Math.max(end, other);
-    }
-
-    function render() {
-      let pips = 0;
-      for (const value of hand.values()) pips += value;
-      document.getElementById('total').textContent =
-        pips + (pips === 1 ? ' pip' : ' pips') + ' · ' + hand.size + (hand.size === 1 ? ' tile' : ' tiles');
-      document.getElementById('hand').textContent = hand.size ? [...hand.keys()].join(', ') : 'No tiles selected.';
-      clear.disabled = hand.size === 0;
-      for (let n = 0; n <= 9; n++) {
-        ends.children[n].setAttribute('aria-pressed', String(n === end));
-        const tile = tiles.children[n];
-        tile.textContent = tileName(n);
-        tile.setAttribute('aria-label', 'Tile ' + tileName(n).replace('–', ' and '));
-        tile.setAttribute('aria-pressed', String(hand.has(tileName(n))));
-      }
-    }
-
-    for (let n = 0; n <= 9; n++) {
-      const number = document.createElement('button');
-      number.textContent = n;
-      number.onclick = () => { end = n; render(); };
-      ends.append(number);
-      const tile = document.createElement('button');
-      tile.onclick = () => {
-        const name = tileName(n);
-        if (hand.has(name)) hand.delete(name);
-        else hand.set(name, end + n);
-        render();
-      };
-      tiles.append(tile);
-    }
-    clear.onclick = () => {
-      hand.clear();
-      end = 0;
-      render();
-      ends.firstElementChild.focus();
-    };
-    render();
-    document.getElementById('counter').hidden = false;
-  </script>
+  <script src="/assets/pip-counter.js"></script>
 </body>
 </html>

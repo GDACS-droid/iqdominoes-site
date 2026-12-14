@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Contador de puntos de dominó cubano | IQ Dominó</title>
+  <meta name="description" content="Suma los puntos de tus fichas de doble nueve. Marca las que te quedan en la mano y consulta cómo se cuentan los tantos cuando alguien pega o hay tranca.">
+  <link rel="canonical" href="https://www.iqdominoes.com/es/pip-counter/">
+  <link rel="alternate" hreflang="en" href="https://www.iqdominoes.com/pip-counter/">
+  <link rel="alternate" hreflang="es" href="https://www.iqdominoes.com/es/pip-counter/">
+  <link rel="alternate" hreflang="x-default" href="https://www.iqdominoes.com/pip-counter/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/domino-tools.css">
+</head>
+<body>
+  <main>
+    <nav aria-label="Navegación"><a href="/es/">IQ Dominó</a><a href="/es/how-to-play/">Reglas del juego</a><a href="/pip-counter/" hreflang="en" lang="en">English</a></nav>
+    <h1>Contador de puntos de dominó cubano</h1>
+    <p>Marca las fichas que te quedan. El contador suma los puntos de las dos mitades. Una mitad en blanco vale cero y el doble nueve vale 18.</p>
+
+    <section id="counter" class="card" aria-label="Cuenta tus fichas" hidden>
+      <output id="total" aria-live="polite" aria-atomic="true">0 puntos · 0 fichas</output>
+      <p id="hand" class="hand">Ninguna ficha seleccionada.</p>
+      <fieldset><legend>Elige un número de la ficha</legend><div id="ends" class="grid"></div></fieldset>
+      <fieldset><legend>Marca o desmarca una ficha</legend><div id="tiles" class="grid"></div></fieldset>
+      <button type="button" id="clear" disabled>Borrar la mano</button>
+    </section>
+    <noscript><p>Activa JavaScript para seleccionar fichas o sigue el ejemplo para contarlas a mano.</p></noscript>
+
+    <h2>Cómo contar los puntos a mano</h2>
+    <p>Si te quedan el 0–5, el 3–4 y el 7–7, cada ficha vale 5, 7 y 14 puntos respectivamente. En total tienes <strong>26 puntos</strong>.</p>
+    <h2>¿Qué se anota la pareja ganadora?</h2>
+    <p>Cuando alguien pega, su pareja se anota los puntos que les quedan a los dos rivales. Si la última ficha cabe en cualquiera de las dos puntas y estas son distintas, hay capicúa y esos puntos valen el doble.</p>
+    <p>En una tranca, cuenta una mano cada vez. Gana la pareja del jugador con menos puntos y se anota la suma de las dos manos rivales. Si jugadores de parejas contrarias empatan en el mínimo, nadie puntúa. <a href="/es/how-to-play/#tranca">Ver una tranca paso a paso</a>.</p>
+
+    <h2>Juega al doble nueve</h2>
+    <p>Con la app puedes jugar en línea o practicar contra la máquina.</p>
+    <div class="stores">
+      <a href="https://apps.apple.com/app/apple-store/id6759262289?pt=128507865&amp;ct=site-counter-es&amp;mt=8">Descargar en la App Store</a>
+      <a href="https://play.google.com/store/apps/details?id=com.iqdominoes.app&amp;referrer=utm_source%3Dsite%26utm_medium%3Dweb%26utm_campaign%3Dsite-counter-es">Descargar en Google Play</a>
+    </div>
+  </main>
+  <script src="/assets/pip-counter.js"></script>
+</body>
+</html>

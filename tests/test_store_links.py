@@ -13,7 +13,7 @@ from urllib.parse import parse_qs, urlparse
 ROOT = Path(__file__).resolve().parent.parent
 CAMPAIGNS = {
     "site-home-en", "site-home-es", "site-get", "site-download", "site-features",
-    "site-howto", "site-about", "site-press", "join-landing",
+    "site-howto", "site-howto-es", "site-counter", "site-counter-es", "site-about", "site-press", "join-landing",
 }
 LDJSON = re.compile(r"<script[^>]*application/ld\+json[^>]*>.*?</script>", re.S | re.I)
 STORE_URL = re.compile(r"https://(?:apps\.apple\.com|play\.google\.com)[^\"'\s<>)]*")
@@ -88,6 +88,15 @@ class StoreLinkTests(unittest.TestCase):
             if problems:
                 errors.append(f"{path}: {url}: {', '.join(problems)}")
         self.assertEqual(errors, [])
+
+    def test_guide_and_counter_store_campaigns(self):
+        for prefix, suffix in (("", ""), ("es/", "-es")):
+            for route, campaign in (("how-to-play", "site-howto"), ("pip-counter", "site-counter")):
+                path = Path(f"{prefix}{route}/index.html")
+                found = {(urlparse(url).hostname, tag_problems(url)[1])
+                         for source, url in store_links() if source == path}
+                self.assertEqual(found, {(store, campaign + suffix)
+                                         for store in ("apps.apple.com", "play.google.com")}, path)
 
     def test_get_page_builds_known_campaigns_in_script(self):
         text = (ROOT / "get/index.html").read_text(encoding="utf-8")

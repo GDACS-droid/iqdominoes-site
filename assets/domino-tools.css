@@ -1,0 +1,32 @@
+* { box-sizing: border-box }
+body { margin: 0; background: #0f3d1a; color: #fff; font: 1rem/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif }
+main { max-width: 46rem; margin: auto; padding: 2rem 1rem 3rem }
+a { color: #e8c751; text-underline-offset: .16em }
+nav { display: flex; flex-wrap: wrap; gap: 1.25rem }
+h1 { margin: 1.2rem 0 .5rem; font-size: clamp(2rem,6vw,2.8rem); line-height: 1.1 }
+h2 { margin: 1.3rem 0 .4rem; font-size: 1.4rem }
+p { margin: .4rem 0 .85rem }
+.card { margin: 1rem 0; padding: 1rem; border: 1px solid #52735a; border-radius: 14px; background: rgba(255,255,255,.06) }
+output { display: block; font-size: 1.5rem; font-weight: 700; font-variant-numeric: tabular-nums }
+.hand { color: #e3eae4; overflow-wrap: anywhere }
+button { font: inherit; font-weight: 650; cursor: pointer; border-radius: 8px; min-height: 44px }
+:focus-visible { outline: 3px solid #ffda62; outline-offset: 2px }
+fieldset { min-width: 0; margin: .9rem 0 0; padding: 0; border: 0 }
+legend { padding: 0 0 .35rem; font-weight: 650 }
+.grid { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: .4rem }
+.grid button { padding: 0; border: 1px solid #8ca691; background: #194c27; color: white }
+#tiles button { background: #fbf6e8; color: #232b24; border-color: #fbf6e8 }
+.grid button[aria-pressed="true"], #tiles button[aria-pressed="true"] { background: #d4af37; border-color: #d4af37; color: #191e1a; box-shadow: inset 0 -4px #615014 }
+#clear { padding: 0 .8rem; margin-top: .85rem; background: transparent; border: 1px solid #8ca691; color: white }
+#clear:disabled { opacity: .55; cursor: default }
+.stores { display: flex; flex-wrap: wrap; gap: .6rem }
+.stores a { background: #d4af37; color: #1a1a1a; border-radius: 10px; padding: .65rem 1rem; text-decoration: none; font-weight: 700 }
+@media (min-width: 38rem) { #ends { grid-template-columns: repeat(10,minmax(0,1fr)) } }
+.example { padding: clamp(1rem, 4vw, 1.6rem) }
+.example h2 { margin-top: 0 }
+.scores { display: flex; flex-wrap: wrap; gap: .8rem 3rem; margin: 1rem 0 }
+.scores dt { color: #e3eae4 }
+.scores dd { margin: 0; font-size: 1.6rem; font-weight: 700; font-variant-numeric: tabular-nums }
+.example details { margin: 1rem 0 }
+.example summary { width: fit-content; padding: .7rem 1rem; border-radius: 10px; background: #d4af37; color: #1a1a1a; font-weight: 700; cursor: pointer }
+.example details p { margin-top: .75rem }

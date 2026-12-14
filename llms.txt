@@ -5,4 +5,6 @@
 - [IQ Dominoes](https://www.iqdominoes.com/)
 - [How to play Cuban double-nine dominoes](https://www.iqdominoes.com/how-to-play/)
 - [Free domino pip counter](https://www.iqdominoes.com/pip-counter/)
+- [Reglas del dominó cubano](https://www.iqdominoes.com/es/how-to-play/)
+- [Contador de puntos de dominó](https://www.iqdominoes.com/es/pip-counter/)
 - [Download IQ Dominoes](https://www.iqdominoes.com/download/)
