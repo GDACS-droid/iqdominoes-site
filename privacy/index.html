@@ -15,7 +15,7 @@
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="IQ Dominoes" />
   <meta property="og:title" content="Privacy Policy | IQ Dominoes" />
-  <meta property="og:description" content="What data IQ Dominoes collects, why, and how it is handled. Updated 2026-11-11." />
+  <meta property="og:description" content="What data IQ Dominoes collects, why, and how it is handled. Updated 2026-12-17." />
   <meta property="og:url" content="https://www.iqdominoes.com/privacy/" />
   <meta property="og:image" content="https://www.iqdominoes.com/assets/og-image.png" />
   <meta property="og:locale" content="en_US" />
@@ -38,7 +38,7 @@
 <body>
   <div class="wrap">
     <h1>Privacy Policy</h1>
-    <p class="muted">Last updated: 2026-11-11</p>
+    <p class="muted">Last updated: 2026-12-17</p>
 
     <div class="card">
       <p>Global Data and Consulting Solutions, LLC ("GDACS", "we") publishes the IQ Dominoes mobile application ("the App"). This policy explains what data the App collects, why, and how it is handled.</p>
@@ -56,6 +56,7 @@
       <p><strong>Reports.</strong> If you use the in-app Report option after a match, we collect the reported player's display name, the match ID, and any reason text you choose to provide (up to 500 characters). This data is logged on our server for moderation review. We do not log your display name when you submit a report; only your temporary session identifier is recorded.</p>
       <p><strong>Push notification tokens.</strong> If you opt in to push notifications, we send your Expo Push token, device timezone (IANA, e.g. "America/New_York"), language, and notification preferences to our server, where they are stored in Upstash Redis with a 90-day expiration. Tokens are used only to send match alerts, streak reminders, and lobby notifications you have enabled. They auto-expire if you do not reopen the App within 90 days.</p>
       <p><strong>Gameplay stats (server-side, on-device install ID).</strong> To keep your progress consistent across sessions, our server stores a small engagement record keyed to a random, app-generated install identifier (a UUID created on your device the first time you play &mdash; not linked to any personal identity). This record holds counts and dates such as matches completed, last-active date, your daily-streak count and last-played date, your per-game-mode skill rating (ELO), and the anonymized identifiers of your few most recent co-players. It is used to power streak reminders, skill-based matchmaking, and re-engagement notifications. This record auto-expires 90 days after your last session.</p>
+      <p><strong>Saved hands (server-side).</strong> When you play online, our server saves each finished hand: the tiles each seat was dealt, every move and how long it took, the result, the score, the table settings, and when the hand ended. Each copy is stored under your random install identifier. It holds no display names and no other player's identifier. We use saved hands to show players how a hand was played, to improve our computer opponents, and to check for fair play. We keep your 10,000 most recent hands and delete them one year after your last online hand. <strong>Delete My Data</strong> in the App's Settings erases your copy at once. The other players at the table keep their own copies, which do not identify you.</p>
       <p><strong>Blocked-players list (server-side).</strong> If you block another player, we store that choice on our server keyed to your install identifier so the block is enforced in future matches. The list holds only the blocked players' install identifiers, not names or any personal information.</p>
       <p><strong>Referrals (Mesa Maker).</strong> When you tap an invite link, we store the inviter's sanitized display name (lowercase letters/digits, up to 16 characters) on your device and send it to our server once on your first match so we can credit the inviter's "Mesa Maker" tally. Tallies are keyed to the sanitized display name and retained while the App remains in service.</p>
       <p><strong>Family room codes.</strong> A family-room code you create is stored on your device and registered server-side while the code is active so other players can join using it.</p>
@@ -67,7 +68,7 @@
       <p>The App does not require an account. If you choose to sign in with <strong>Sign in with Apple</strong> or <strong>Sign in with Google</strong> &mdash; an optional feature that lets you keep your friends and progress if you switch devices &mdash; the following applies. If you never sign in, none of the data in this section is collected.</p>
       <p><strong>Sign in with Apple / Google.</strong> When you sign in, Apple or Google sends us a signed sign-in token that includes your email address. We use your email only to recognize your account across devices. <strong>We never store your raw email address.</strong> On our server we immediately convert it into an irreversible, salted one-way hash and store only that hash &mdash; we cannot read your email back from it. We also store the sign-in provider's opaque account identifier so we can recognize you if you change your email. If you use Apple's "Hide My Email" private-relay feature, that works normally &mdash; we only ever see the hashed value.</p>
       <p><strong>Friends.</strong> If you add friends, we store a friends list on our server so you can invite each other to games and play 2-vs-2. The list contains only anonymous install identifiers &mdash; not names, emails, or contacts. We never access your phone's contacts.</p>
-      <p><strong>Deleting your account.</strong> If you sign in, the App offers a <strong>Delete Account</strong> option in Settings. Choosing it permanently removes your account and everything linked to it &mdash; the hashed email, the sign-in provider identifier, your friends list, your blocked-players list, and your gameplay stats (streak, skill rating, and engagement record) &mdash; from our server and its processor (Upstash). This satisfies Apple's account-deletion requirement (App Store Review Guideline 5.1.1(v)).</p>
+      <p><strong>Deleting your account.</strong> If you sign in, the App offers a <strong>Delete Account</strong> option in Settings. Choosing it permanently removes your account and everything linked to it &mdash; the hashed email, the sign-in provider identifier, your friends list, your blocked-players list, your saved hands, and your gameplay stats (streak, skill rating, and engagement record) &mdash; from our server and its processor (Upstash). This satisfies Apple's account-deletion requirement (App Store Review Guideline 5.1.1(v)).</p>
     </div>
 
     <div class="card">
@@ -142,9 +143,9 @@
       <h2 id="data-deletion">Data Deletion</h2>
       <p><strong>If you signed in:</strong> the fastest way to delete everything is the <strong>Delete Account</strong> option in the App's Settings. It immediately and permanently removes your account and all linked data (see "Optional Sign-In &amp; Friends") from our server.</p>
       <p><strong>How to request deletion by email:</strong> email <a href="mailto:admin@iqdominoes.com">admin@iqdominoes.com</a> with your in-app <strong>display name</strong> and the approximate dates you played. No account is required. We respond within <strong>30 days</strong>.</p>
-      <p><strong>What we delete:</strong> your push-notification token, daily-streak record, skill rating, per-install engagement record, blocked-players list, Mesa Maker referral tally, family-room codes, any moderation reports tied to your sessions, and &mdash; if you signed in &mdash; your hashed email, sign-in identifiers, and friends list &mdash; from our servers and our processors (Upstash, Expo). We also instruct our advertising and analytics partners (AppsFlyer, Meta, Google, PostHog) to delete data associated with your device / advertising identifier where their systems support deletion requests.</p>
+      <p><strong>What we delete:</strong> your push-notification token, daily-streak record, skill rating, per-install engagement record, saved hands, blocked-players list, Mesa Maker referral tally, family-room codes, any moderation reports tied to your sessions, and &mdash; if you signed in &mdash; your hashed email, sign-in identifiers, and friends list &mdash; from our servers and our processors (Upstash, Expo). We also instruct our advertising and analytics partners (AppsFlyer, Meta, Google, PostHog) to delete data associated with your device / advertising identifier where their systems support deletion requests.</p>
       <p><strong>What is kept:</strong> aggregated, non-identifying analytics and crash statistics that cannot be linked back to you, plus any records we are legally required to retain. On-device data (display name, opponent history, age-confirmation flag) is removed when you uninstall the App.</p>
-      <p>Most server data also auto-expires on its own &mdash; push tokens, streaks, and engagement records are deleted 90 days after your last session.</p>
+      <p>Most server data also auto-expires on its own &mdash; push tokens, streaks, and engagement records are deleted 90 days after your last session, and saved hands one year after your last online hand.</p>
     </div>
 
     <div class="card">
